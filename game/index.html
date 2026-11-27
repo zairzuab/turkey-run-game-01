@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#192e2b">
+  <title>Not This Thanksgiving — A turkey's great escape</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-frame" aria-label="Not This Thanksgiving turkey escape game">
+    <canvas id="scene" width="1200" height="720" aria-label="Turkey escape course"></canvas>
+    <section id="title" class="screen">
+      <div class="eyebrow">A SMALL BIRD. A VERY BIG PROBLEM.</div>
+      <h1>NOT THIS<br><span>THANKSGIVING.</span></h1>
+      <p class="intro">Dinner is at six.<br>You have other plans.</p>
+      <button id="start">LET'S GET OUT OF HERE <span>↗</span></button>
+      <p class="route">THE FARMYARD <i>→</i> THE PANTRY <i>→</i> ONE LAST KITCHEN</p>
+      <div class="title-controls"><b>WASD / ARROWS</b> steer <b>SPACE / CLICK</b> dash + decoy</div>
+    </section>
+    <section id="hud" hidden>
+      <div class="brand">NOT THIS<br><b>THANKSGIVING.</b></div>
+      <div class="stat"><small>ESCAPE DISTANCE</small><strong id="distance">000</strong><span> / 900 m</span></div>
+      <div class="stat"><small>FORAGING SCORE</small><strong id="score">0000</strong></div>
+      <div class="stat"><small>FEATHERS LEFT</small><strong id="lives">● ● ●</strong></div>
+      <button id="pause" aria-label="Pause game">Ⅱ</button>
+      <div id="progress"><div id="progress-fill"></div></div>
+    </section>
+    <div id="stage" hidden><span id="stage-number">01 / 03</span><strong id="stage-name">THE FARMYARD</strong><small id="stage-tip">The farmer follows your trail. Keep moving.</small></div>
+    <div id="message" hidden></div>
+    <div id="bottom" hidden><span><b>WASD / ↑↓←→</b> steer &nbsp; <b>SPACE / CLICK</b> dash + decoy &nbsp; <b>P</b> pause</span><span id="dash-status">DECOY DASH READY</span></div>
+    <section id="end" class="modal" hidden>
+      <div class="eyebrow" id="end-kicker">THE DINNER PLAN HAS CHANGED</div>
+      <h2 id="end-heading">OUT OF THE<br><em>FRYING PAN.</em></h2>
+      <p id="end-description"></p>
+      <div class="end-stats"><div><small>DISTANCE</small><b id="end-distance"></b></div><div><small>SCORE</small><b id="end-score"></b></div><div><small>PERSONAL BEST</small><b id="best-score"></b></div></div>
+      <button id="restart">ONE MORE WILD RUN <span>↗</span></button>
+      <p class="hint">New route each run. Same terrible dinner invitation.</p>
+    </section>
+    <section id="paused" class="modal" hidden><div class="eyebrow">TAKE A BREATHER</div><h2>DINNER<br>CAN WAIT.</h2><p>The chase is paused.</p><button id="resume">BACK TO THE ESCAPE ↗</button></section>
+    <button id="sound" aria-label="Toggle sound">SOUND OFF</button>
+  </main>
+  <script src="audio.js"></script>
+  <script src="world.js"></script>
+  <script src="art.js"></script>
+  <script src="render.js"></script>
+  <script src="input.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
